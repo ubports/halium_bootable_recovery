@@ -52,7 +52,7 @@ function mount_all_requirements {
 }
 
 function attempt_home_unlock {
-    STATUS="$(chroot $SYSTEM /usr/bin/fscrypt status /home/phablet 2>&1 || true)"
+    STATUS="$(chroot $SYSTEM /usr/bin/fscrypt status /home/phablet 2>&1 || echo 'is not encrypted')"
 
     echo "$STATUS" | grep -q "is not encrypted" && \
         return
